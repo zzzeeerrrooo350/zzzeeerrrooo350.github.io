@@ -12,7 +12,16 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://zzzeeerrrooo350.github.io/" />
   <meta property="og:locale" content="zh_CN" />
+  <meta property="og:image" content="https://zzzeeerrrooo350.github.io/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="祝冀诚 — 华科在读 · 初高中数理化生一对一辅导" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="祝冀诚 — 华科在读 · 初高中数理化生一对一辅导" />
+  <meta name="twitter:description" content="华中科技大学（华科）2024 级生物信息创新基地实验班在读，高考物理 94/100 分、数学 121 分。初高中数理化生及小升初一对一辅导，线上及特定地区线下，支持在读身份核验。" />
+  <meta name="twitter:image" content="https://zzzeeerrrooo350.github.io/og-cover.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B54434'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23F8F6F0' text-anchor='middle'%3E%E7%A5%9D%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -315,6 +324,29 @@
       font-weight: 600;
     }
 
+    .mobile-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background-color: rgba(23, 23, 19, 0.28);
+      -webkit-backdrop-filter: blur(2px);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .mobile-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
     /* 通用胶囊按钮（无衬线） */
     .btn {
       display: inline-flex;
@@ -491,6 +523,13 @@
       min-width: 0;
     }
 
+    .metric-card-main {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
     .metric-label {
       font-family: var(--font-sans);
       font-size: 12px;
@@ -644,6 +683,70 @@
       gap: 8px;
       margin-top: auto;
       padding-top: 6px;
+    }
+
+    /* 4.5 家教经历 03 / EXPERIENCE */
+    .exp-card {
+      padding: 8px 32px;
+    }
+
+    .exp-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      align-items: baseline;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .exp-row:last-child {
+      border-bottom: none;
+    }
+
+    .exp-period {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .exp-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--border-hover);
+      flex-shrink: 0;
+    }
+
+    .exp-row:nth-child(-n+2) .exp-dot {
+      background-color: var(--accent);
+    }
+
+    .exp-main {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .exp-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.06rem;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .exp-desc {
+      font-size: 0.92rem;
+      line-height: 1.72;
+      color: var(--ink-secondary);
+      max-width: 46em;
     }
 
     /* 5. 教学方法 03 / METHOD */
@@ -901,7 +1004,8 @@
     .contact-body {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 14px;
+      min-width: 0;
     }
 
     .contact-note {
@@ -911,15 +1015,48 @@
       max-width: 40em;
     }
 
-    .wechat-meta {
+    .contact-step-box {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px 16px;
+      flex-direction: column;
+      gap: 10px;
       padding: 14px 18px;
       border-radius: 14px;
       background-color: var(--bg);
       border: 1px solid var(--border);
+    }
+
+    .contact-step-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+
+    .contact-step-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .step-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .step-badge-accent {
+      color: var(--accent);
+    }
+
+    .wechat-id-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 12px;
     }
 
     .wechat-meta-label {
@@ -931,7 +1068,7 @@
 
     .wechat-id {
       font-family: var(--font-mono);
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 600;
       letter-spacing: 0.04em;
       color: var(--ink);
@@ -940,11 +1077,17 @@
       cursor: text;
     }
 
-    .contact-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
+    .template-preview {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      background-color: var(--card);
+      border: 1px dashed var(--border-hover);
+      border-radius: 10px;
+      padding: 10px 14px;
+      -webkit-user-select: all;
+      user-select: all;
+      cursor: text;
     }
 
     /* 9. 页脚 */
@@ -1053,8 +1196,17 @@
       }
     }
 
-    /* 平板端响应式（721px - 960px 科目卡 2 列，二维码居中） */
+    /* 平板端响应式（721px - 960px 科目卡 2 列且末卡跨满，二维码居中） */
     @media (max-width: 960px) {
+      .container {
+        padding: 0 28px;
+      }
+      .nav-right {
+        gap: 16px;
+      }
+      .nav-links {
+        gap: 16px;
+      }
       .subjects-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -1065,6 +1217,12 @@
       .qr-box {
         width: 210px;
         margin: 0 auto;
+      }
+    }
+
+    @media (min-width: 721px) and (max-width: 960px) {
+      .subjects-grid .subject-card:last-child {
+        grid-column: 1 / -1;
       }
     }
 
@@ -1101,22 +1259,25 @@
       }
       .hero-metrics {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
+        gap: 10px;
       }
       .metric-card {
-        padding: 13px 10px;
-        border-radius: 14px;
-        gap: 4px;
+        padding: 15px 14px;
+        border-radius: 16px;
+        gap: 5px;
+      }
+      .metric-card-main {
+        gap: 5px;
       }
       .metric-num {
-        font-size: clamp(1.15rem, 4.8vw, 1.4rem);
+        font-size: clamp(1.25rem, 5vw, 1.5rem);
       }
       .metric-unit {
         font-size: 12px;
       }
       .metric-desc {
         font-size: 12px;
-        line-height: 1.4;
+        line-height: 1.45;
       }
       .section,
       .contact-section {
@@ -1134,9 +1295,21 @@
       .card {
         padding: 22px;
       }
+      .exp-card,
       .lessons-card,
       .faq-card {
         padding: 4px 20px;
+      }
+      .exp-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 16px 0;
+      }
+      .exp-period {
+        font-size: 12px;
+      }
+      .exp-title {
+        font-size: 1.01rem;
       }
       .lesson-row {
         grid-template-columns: 38px 1fr;
@@ -1161,7 +1334,14 @@
       .contact-card {
         padding: 24px 20px;
       }
-      .contact-actions .btn {
+      .contact-step-box {
+        padding: 14px 15px;
+      }
+      .contact-step-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .contact-step-box .btn {
         width: 100%;
       }
       .toast {
@@ -1173,12 +1353,33 @@
       }
     }
 
-    @media (max-width: 359px) {
+    @media (max-width: 540px) {
       .hero-metrics {
-        gap: 6px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
       }
       .metric-card {
-        padding: 11px 8px;
+        padding: 16px;
+      }
+      .metric-card:last-child {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px 16px;
+      }
+      .metric-card:last-child .metric-desc {
+        text-align: right;
+      }
+    }
+
+    @media (max-width: 359px) {
+      .hero-metrics {
+        gap: 8px;
+      }
+      .metric-card {
+        padding: 13px 12px;
       }
     }
 
@@ -1190,6 +1391,7 @@
       }
       .site-header,
       .mobile-drawer,
+      .mobile-backdrop,
       .toast,
       .hero-actions {
         display: none !important;
@@ -1230,6 +1432,7 @@
         <nav class="nav-links" aria-label="主导航">
           <a href="#about">关于</a>
           <a href="#subjects">科目</a>
+          <a href="#experience">经历</a>
           <a href="#method">方法</a>
           <a href="#lessons">上课方式</a>
           <a href="#faq">常见问题</a>
@@ -1260,12 +1463,14 @@
     <nav class="mobile-drawer" id="mobileDrawer" aria-label="移动端导航">
       <a href="#about">01 / 关于我</a>
       <a href="#subjects">02 / 教授科目</a>
-      <a href="#method">03 / 教学方法</a>
-      <a href="#lessons">04 / 上课方式</a>
-      <a href="#faq">05 / 常见问题</a>
-      <a href="#contact">06 / 联系方式</a>
+      <a href="#experience">03 / 家教经历</a>
+      <a href="#method">04 / 教学方法</a>
+      <a href="#lessons">05 / 上课方式</a>
+      <a href="#faq">06 / 常见问题</a>
+      <a href="#contact">07 / 联系方式</a>
     </nav>
   </header>
+  <div class="mobile-backdrop" id="mobileBackdrop" aria-hidden="true"></div>
 
   <main>
     <!-- 2. 首屏 Hero -->
@@ -1276,7 +1481,7 @@
           <span>初高中理科一对一 · 线上 / 特定地区线下</span>
         </div>
 
-        <h1 class="hero-title">初高中数理化生 · 一对一辅导</h1>
+        <h1 class="hero-title">初高中数理化生 · <span class="nowrap">一对一辅导</span></h1>
 
         <p class="hero-sub">
           祝冀诚 · 华中科技大学 2024 级生物信息学专业在读（生物信息创新基地实验班）· 高考物理 94 / 100 分 · 支持出示学生证与学信网在读证明核验身份。
@@ -1312,10 +1517,12 @@
           </div>
 
           <div class="metric-card">
-            <span class="metric-label">授课形式</span>
-            <div class="metric-val-row">
-              <span class="metric-num">1对1</span>
-              <span class="metric-unit">辅导</span>
+            <div class="metric-card-main">
+              <span class="metric-label">授课形式</span>
+              <div class="metric-val-row">
+                <span class="metric-num">1对1</span>
+                <span class="metric-unit">辅导</span>
+              </div>
             </div>
             <p class="metric-desc">线上 / 特定地区线下</p>
           </div>
@@ -1422,7 +1629,7 @@
           <article class="card subject-card">
             <div class="subject-head">
               <span class="icon-box" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><polygon points="12 3 3 19 21 19 12 3"/><line x1="12" y1="9" x2="12" y2="19"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M10 2v6.3L4.7 18.6A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.8-2.4L14 8.3V2"/><line x1="8.5" y1="2" x2="15.5" y2="2"/><path d="M7 15h10"/></svg>
               </span>
               <span class="subject-stage">初一至初三</span>
             </div>
@@ -1460,11 +1667,90 @@
       </div>
     </section>
 
-    <!-- 5. 教学方法 -->
+    <!-- 5. 家教经历 -->
+    <section id="experience" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">03 / EXPERIENCE</div>
+          <h2 class="section-title">家教经历</h2>
+          <p class="section-intro">
+            横跨小升初衔接至高三备考全学段，累计开展多段一对一精讲与假期理科专项教学，熟悉不同基础学生的常见卡点与提分节奏。
+          </p>
+        </div>
+
+        <div class="card exp-card">
+          <article class="exp-row">
+            <div class="exp-period"><span class="exp-dot" aria-hidden="true"></span><span>大二暑假</span></div>
+            <div class="exp-main">
+              <h3 class="exp-title">初二理科专项辅导（3 名学生）</h3>
+              <p class="exp-desc">分别承担数学、物理及化学教学，帮助学生理顺理科思维，有效提升理科成绩。</p>
+            </div>
+          </article>
+
+          <article class="exp-row">
+            <div class="exp-period"><span class="exp-dot" aria-hidden="true"></span><span>大二寒假</span></div>
+            <div class="exp-main">
+              <h3 class="exp-title">高三 &amp; 初三毕业班理科辅导</h3>
+              <p class="exp-desc">高三物化生综合辅导及两名初三学生的物理、化学教学，紧扣备考节奏，成效良好。</p>
+            </div>
+          </article>
+
+          <article class="exp-row">
+            <div class="exp-period"><span class="exp-dot" aria-hidden="true"></span><span>大一暑假</span></div>
+            <div class="exp-main">
+              <h3 class="exp-title">初二数学 &amp; 六年级小升初数学辅导</h3>
+              <p class="exp-desc">因材施教、耐心细致，赢得家长与学生的一致好评。</p>
+            </div>
+          </article>
+
+          <article class="exp-row">
+            <div class="exp-period"><span class="exp-dot" aria-hidden="true"></span><span>大一下学期</span></div>
+            <div class="exp-main">
+              <h3 class="exp-title">武汉高二学生一对一家教</h3>
+              <p class="exp-desc">结合学习进度与薄弱环节，系统讲授数学与物理核心内容。</p>
+            </div>
+          </article>
+
+          <article class="exp-row">
+            <div class="exp-period"><span class="exp-dot" aria-hidden="true"></span><span>大一寒假</span></div>
+            <div class="exp-main">
+              <h3 class="exp-title">老家高中生一对一家教</h3>
+              <p class="exp-desc">围绕高中数学与物理重难点进行系统讲解与巩固提升。</p>
+            </div>
+          </article>
+
+          <article class="exp-row">
+            <div class="exp-period"><span class="exp-dot" aria-hidden="true"></span><span>大一上学期</span></div>
+            <div class="exp-main">
+              <h3 class="exp-title">高一学生物理家教</h3>
+              <p class="exp-desc">夯实学科基础并传授物理应试技巧，成功提升其物理成绩。</p>
+            </div>
+          </article>
+
+          <article class="exp-row">
+            <div class="exp-period"><span class="exp-dot" aria-hidden="true"></span><span>高三暑假</span></div>
+            <div class="exp-main">
+              <h3 class="exp-title">初升高物理培训班 &amp; 两次高一一对一辅导</h3>
+              <p class="exp-desc">与同学合办培训班并主讲物理，教授高一衔接内容；同期开展两次高一数理一对一辅导。</p>
+            </div>
+          </article>
+
+          <article class="exp-row">
+            <div class="exp-period"><span class="exp-dot" aria-hidden="true"></span><span>高中时期</span></div>
+            <div class="exp-main">
+              <h3 class="exp-title">校内理科探讨与学弟学妹经验分享</h3>
+              <p class="exp-desc">常与同学钻研理科难题并协助答疑，多次分享理科学习方法与备考心得。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 教学方法 -->
     <section id="method" class="section reveal">
       <div class="container">
         <div class="section-head">
-          <div class="section-kicker">03 / METHOD</div>
+          <div class="section-kicker">04 / METHOD</div>
           <h2 class="section-title">教学方法</h2>
           <p class="section-intro">
             不靠临场发挥，把每一次课拆成清晰可追踪的四个步骤，让家长和孩子都能看清学习节奏。
@@ -1519,11 +1805,11 @@
       </div>
     </section>
 
-    <!-- 6. 上课方式 -->
+    <!-- 7. 上课方式 -->
     <section id="lessons" class="section reveal">
       <div class="container">
         <div class="section-head">
-          <div class="section-kicker">04 / LESSONS</div>
+          <div class="section-kicker">05 / LESSONS</div>
           <h2 class="section-title">上课方式</h2>
           <p class="section-intro">
             全部采用一对一形式，线上线下均可沟通安排，细节以实际协商为准。
@@ -1583,11 +1869,11 @@
       </div>
     </section>
 
-    <!-- 7. 常见问题 -->
+    <!-- 8. 常见问题 -->
     <section id="faq" class="section reveal">
       <div class="container">
         <div class="section-head">
-          <div class="section-kicker">05 / FAQ</div>
+          <div class="section-kicker">06 / FAQ</div>
           <h2 class="section-title">常见问题</h2>
           <p class="section-intro">
             整理了家长在初次沟通前最常关心的几个实际问题，点击可展开查看。
@@ -1683,11 +1969,11 @@
       </div>
     </section>
 
-    <!-- 8. 联系区 -->
+    <!-- 9. 联系区 -->
     <section id="contact" class="contact-section reveal">
       <div class="container">
         <div class="section-head">
-          <div class="section-kicker">06 / CONTACT</div>
+          <div class="section-kicker">07 / CONTACT</div>
           <h2 class="contact-title">先聊聊孩子的情况</h2>
           <p class="section-intro">
             添加微信时可以简单发一下孩子的年级、科目、目前主要卡点以及倾向的线上或特定地区线下形式，我会尽快回复。
@@ -1705,18 +1991,29 @@
               支持先沟通学习现状与目标，再决定是否安排摸底试听；可随时出示学生证或学信网在读证明核验身份。辅导费用为「私聊咨询」，不设硬性推销或捆绑课时。
             </p>
 
-            <div class="wechat-meta">
-              <span class="wechat-meta-label">微信号</span>
-              <span class="wechat-id" id="wechatIdText">wx13053280506</span>
+            <div class="contact-step-box">
+              <div class="contact-step-row">
+                <div class="contact-step-info">
+                  <span class="step-badge step-badge-accent">STEP 01 · 搜索或扫码添加微信</span>
+                  <div class="wechat-id-wrap">
+                    <span class="wechat-meta-label">微信号</span>
+                    <span class="wechat-id" id="wechatIdText">wx13053280506</span>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="copyWechatBtn">
+                  <span id="copyWechatBtnText">复制微信号</span>
+                </button>
+              </div>
             </div>
 
-            <div class="contact-actions">
-              <button type="button" class="btn btn-primary" id="copyWechatBtn">
-                <span id="copyWechatBtnText">复制微信号</span>
-              </button>
-              <button type="button" class="btn btn-secondary" id="copyTemplateBtn" data-template="您好，孩子目前__年级，想咨询__科一对一辅导">
-                <span id="copyTemplateBtnText">复制咨询模板</span>
-              </button>
+            <div class="contact-step-box">
+              <div class="contact-step-row">
+                <span class="step-badge">STEP 02 · 添加通过后可复制模板发送</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="copyTemplateBtn">
+                  <span id="copyTemplateBtnText">复制咨询模板</span>
+                </button>
+              </div>
+              <div class="template-preview" id="templateText">您好，孩子目前__年级，想咨询__科一对一辅导，目前主要卡点是__，倾向__（线上 / 特定地区线下）。</div>
             </div>
           </div>
         </div>
@@ -1732,13 +2029,14 @@
       <nav class="footer-links" aria-label="页脚导航">
         <a href="#about">关于</a>
         <a href="#subjects">科目</a>
+        <a href="#experience">经历</a>
         <a href="#method">方法</a>
         <a href="#lessons">上课方式</a>
         <a href="#faq">常见问题</a>
         <a href="#contact">联系</a>
       </nav>
 
-      <div class="footer-copy">© 2026 祝冀诚 · HUST</div>
+      <div class="footer-copy">© 2026–2027 祝冀诚 · HUST</div>
     </div>
   </footer>
 
@@ -1749,13 +2047,17 @@
     (function () {
       'use strict';
 
-      // 1. 移动端导航抽屉（支持外部点击关闭、Esc 关闭、ARIA 同步）
+      // 1. 移动端导航抽屉（支持背景遮罩、外部点击关闭、Esc 关闭、ARIA 同步）
       var menuToggle = document.getElementById('menuToggle');
       var mobileDrawer = document.getElementById('mobileDrawer');
+      var mobileBackdrop = document.getElementById('mobileBackdrop');
 
       function setDrawerOpen(open, restoreFocus) {
         if (!menuToggle || !mobileDrawer) return;
         mobileDrawer.classList.toggle('open', open);
+        if (mobileBackdrop) {
+          mobileBackdrop.classList.toggle('open', open);
+        }
         menuToggle.setAttribute('aria-expanded', String(open));
         menuToggle.setAttribute('aria-label', open ? '关闭导航菜单' : '展开导航菜单');
         if (!open && restoreFocus) {
@@ -1768,6 +2070,12 @@
           var willOpen = !mobileDrawer.classList.contains('open');
           setDrawerOpen(willOpen, false);
         });
+
+        if (mobileBackdrop) {
+          mobileBackdrop.addEventListener('click', function () {
+            setDrawerOpen(false, false);
+          });
+        }
 
         mobileDrawer.querySelectorAll('a').forEach(function (link) {
           link.addEventListener('click', function () {
@@ -1942,12 +2250,21 @@
       }
 
       var wechatIdEl = document.getElementById('wechatIdText');
+      var templateTextEl = document.getElementById('templateText');
       var copyWechatBtn = document.getElementById('copyWechatBtn');
       var copyWechatBtnText = document.getElementById('copyWechatBtnText');
       var copyTemplateBtn = document.getElementById('copyTemplateBtn');
       var copyTemplateBtnText = document.getElementById('copyTemplateBtnText');
       var wechatBtnTimer = null;
       var templateBtnTimer = null;
+      var copiedWechatRecently = false;
+
+      window.addEventListener('blur', function () {
+        copiedWechatRecently = false;
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) copiedWechatRecently = false;
+      });
 
       if (copyWechatBtn && wechatIdEl) {
         copyWechatBtn.addEventListener('click', function () {
@@ -1957,14 +2274,15 @@
           copyText(
             wechatId,
             function () {
+              copiedWechatRecently = true;
               if (copyWechatBtnText) {
-                copyWechatBtnText.textContent = '✓ 已复制，请返回微信搜索添加';
+                copyWechatBtnText.textContent = '✓ 已复制，请切回微信搜索';
                 if (wechatBtnTimer) clearTimeout(wechatBtnTimer);
                 wechatBtnTimer = setTimeout(function () {
                   copyWechatBtnText.textContent = '复制微信号';
-                }, 3000);
+                }, 3200);
               }
-              showToast('已复制微信号：' + wechatId);
+              showToast('已复制微信号：' + wechatId + '（请先去微信搜索添加）');
             },
             function () {
               showToast('复制受限，请长按微信号手动复制：' + wechatId);
@@ -1975,22 +2293,33 @@
 
       if (copyTemplateBtn) {
         copyTemplateBtn.addEventListener('click', function () {
-          var tpl = copyTemplateBtn.getAttribute('data-template') || '您好，孩子目前__年级，想咨询__科一对一辅导';
+          var tpl = (templateTextEl && templateTextEl.textContent ? templateTextEl.textContent.trim() : '') ||
+            '您好，孩子目前__年级，想咨询__科一对一辅导，目前主要卡点是__，倾向__（线上 / 特定地区线下）。';
 
           copyText(
             tpl,
             function () {
+              var overwroteWechat = copiedWechatRecently;
+              copiedWechatRecently = false;
+              if (overwroteWechat && copyWechatBtnText) {
+                if (wechatBtnTimer) clearTimeout(wechatBtnTimer);
+                copyWechatBtnText.textContent = '复制微信号';
+              }
               if (copyTemplateBtnText) {
                 copyTemplateBtnText.textContent = '✓ 已复制咨询模板';
                 if (templateBtnTimer) clearTimeout(templateBtnTimer);
                 templateBtnTimer = setTimeout(function () {
                   copyTemplateBtnText.textContent = '复制咨询模板';
-                }, 2600);
+                }, 2800);
               }
-              showToast('已复制咨询模板，可粘贴至微信发送');
+              if (overwroteWechat) {
+                showToast('已复制咨询模板（若尚未添加好友，请重新点上方复制微信号）');
+              } else {
+                showToast('已复制咨询模板，添加微信后可直接粘贴发送');
+              }
             },
             function () {
-              showToast('复制受限，请添加微信后直接发送年级与科目');
+              showToast('复制受限，可长按下方虚线框文字手动复制');
             }
           );
         });
